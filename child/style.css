@@ -1,0 +1,106 @@
+/*
+Theme Name: Nursery Daily
+Theme URI: https://nurserydaily.com
+Template: cogent-base
+Author: Cogent Multimedia
+Description: Nursery Daily, the UK publication on the business of early years: funding rates, fees and occupancy, deals and valuations, property, staffing and compliance cost, for the people who run nurseries, pre-schools and childcare businesses. A child of Cogent Base: this theme carries the palette, the display face, the masthead and the section patterns, and inherits everything else.
+Version: 0.1.0
+Requires at least: 6.5
+Tested up to: 6.8
+Requires PHP: 7.4
+License: GNU General Public License v2 or later
+License URI: http://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: nursery-daily
+*/
+
+/* ------------------------------------------------------------------
+   Almost everything lives in cogent-base. theme.json carries the
+   palette and the display face, and the parent's CSS is written
+   against preset variables, so changing a colour there changes it
+   everywhere without a line of CSS here.
+
+   Only put a rule in this file when it is genuinely true of THIS
+   title and no other. If you find yourself adding layout, it belongs
+   in the parent.
+
+   The look (scaffold, 18 Sep 2026). The reader signs a lease and a
+   payroll; they are not a parent. So: no nursery pastels, no rounded
+   playfulness. Ochre and warm ink on paper carry the page, saffron
+   is the accent on dark surfaces, and the headings are set in Zilla
+   Slab Bold, a newspaper slab no other title uses. The effect aimed
+   for is a business daily's front page, not a childcare brochure.
+
+   Chosen against all five live titles AND the four other wave titles
+   as scaffolded on 18 Sep 2026 (plum with Playfair, teal with Plex,
+   and two burnt oranges with Barlow Condensed were already taken).
+   Zilla Slab ships as a single bold weight, which is all the headings
+   use.
+
+   Images: the no-children-imagery rule (editorial standard) means the
+   visual language is buildings, rooms, kitchens, adults at work and
+   data. Nothing in this file tries to compensate with illustration.
+
+   The masthead is still the parent's CSS text lockup. The drawn
+   masthead and tab icon come from cogent-base-theme/scripts/brand,
+   which is shared code: adding this title's spec there is the
+   masthead design pass, and it goes through THE RULE.
+------------------------------------------------------------------- */
+
+/* ---------- Masthead chip ----------
+
+   No override: the parent's default chip, the brand colour (ochre)
+   with white text, is this title's chip. Saffron stays for accents
+   only. */
+
+/* ---------- Legibility on the dark masthead and hero ----------
+
+   Ochre is deep enough to read well on paper but goes muddy on the
+   ink background, so the small brand-coloured elements that sit on a
+   DARK surface take saffron instead, lightened a touch toward white.
+   Brand and brand-bright themselves stay untouched because they are
+   also used on light surfaces where the deep tone is correct. */
+.logo-mag,
+.hero__kicker,
+.hero .cat-pill a,
+.hero .franchise-eyebrow,
+.hero-feature .wp-block-post-excerpt a {
+	color: color-mix(in srgb, var(--wp--preset--color--amber) 80%, white);
+}
+
+/* ---------- Serif headings need a little more room ----------
+
+   A slab at the parent's grotesque-tuned line height sets tight.
+   Headings only; body copy is untouched. */
+h1,
+h2,
+h3,
+.wp-block-post-title {
+	line-height: 1.18;
+	letter-spacing: -0.005em;
+}
+
+/* ---------- Emoji stay text-sized ----------
+
+   Core's inline height:1em does not survive the parent, so a single
+   emoji in a post title renders at full hero size. This restores
+   core's own sizing. */
+img.emoji,
+img.wp-smiley {
+	display: inline-block;
+	height: 1em !important;
+	width: 1em !important;
+	margin: 0 0.07em;
+	vertical-align: -0.1em;
+	border: none;
+	box-shadow: none;
+}
+
+/* ---------- Inline article images stay inside the viewport ---------- */
+.wp-block-image img {
+	max-width: 100%;
+	height: auto;
+}
+figure.wp-block-image {
+	margin-left: auto;
+	margin-right: auto;
+}

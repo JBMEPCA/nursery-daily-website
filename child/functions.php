@@ -1,0 +1,146 @@
+<?php
+/**
+ * Nursery Daily, child of cogent-base.
+ *
+ * Almost nothing belongs in here. The parent owns the layout, the templates,
+ * the patterns and every calculator's arithmetic; this file exists to make the
+ * editorial choices that are genuinely this title's.
+ *
+ * @package nursery-daily
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+/*
+ * No cogent_tools filter at launch, deliberately. The parent's default is no
+ * calculators and none of the existing ones is a nursery owner's question. The
+ * brief's candidates (a cost-per-funded-hour calculator and a valuation range
+ * calculator, docs/vertical-brief-nurseries.md section 8) are real builds: the
+ * cost one needs ratio and wage inputs held as fields, not constants, per the
+ * tools framework's rule on hardcoded numbers. Tools are shortcodes on pages,
+ * so when they exist /tools/ and a page per calculator must be created too.
+ */
+
+/**
+ * Who this title is, in its own words.
+ *
+ * newsletter_kicker is absent because the parent already builds
+ * "Nursery Daily Weekly" from the site name, and from_email because it already
+ * builds noreply@nurserydaily.com from the site's own domain.
+ */
+add_filter( 'cogent_brand', function ( $brand ) {
+	$brand['audience'] = 'the owners, managers and investors who run early years settings as a business';
+
+	$brand['newsletter_promise'] = 'Funding rates, deals and the numbers behind running a nursery, for the people who sign the lease and the payroll.';
+	$brand['newsletter_band']    = 'The best of Nursery Daily in your inbox: funding rates, fees and occupancy, deals and valuations, and what the latest rules cost your setting. Free, weekly, no fluff.';
+	$brand['article_signup']     = 'One email a week: the business intelligence UK nursery owners and managers actually use.';
+
+	$brand['contact_email'] = 'jb@nurserydaily.com';
+
+	/*
+	 * Set explicitly rather than left to the derived default, which would give
+	 * the same string: an audience with EXACTLY this name must exist in
+	 * Mailchimp before launch (docs/nursery-daily-launch.md, JB step 5), or
+	 * signups queue locally with _sync = pending and fail visibly on
+	 * Settings, Nursery Daily in wp-admin.
+	 */
+	$brand['mailchimp_audience'] = 'Nursery Daily';
+
+	/*
+	 * linkedin_url is deliberately NOT set. No company page exists yet, and the
+	 * rule is never to guess a LinkedIn URL: a plausible handle has belonged to
+	 * somebody else before. The sidebar card renders nothing until the real
+	 * URL is pasted here.
+	 */
+
+	$brand['sponsor_promise'] = 'Category sponsorships, newsletter slots and display packages. Talk to us about reaching the people who own and run UK nurseries, and the suppliers, lenders and advisers who serve them.';
+
+	return $brand;
+} );
+
+/**
+ * The byline for this title.
+ *
+ * The parent forces every post onto one identity so the content engine's own
+ * account cannot reach the byline, the author archive or the schema. That
+ * identity is named here, per title.
+ *
+ * PLACEHOLDER UNTIL JB NAMES THIS TITLE'S PERSON. The brief makes a named human
+ * editor a launch requirement for this title (child-welfare adjacency means
+ * search engines judge it on trust signals), and the seed leaves the Site
+ * row's authorName null for the same reason. james-burke is the fleet's
+ * existing real person, so it resolves rather than silently falling back to
+ * the administrator. When a different person is named: create that WordPress
+ * user first (author role, nicename checked with wp user list), change this
+ * slug, deploy, then reassign posts. Playbook section 3 explains the order.
+ *
+ * The portrait is found by attachment slug, so the media library needs one
+ * image whose slug matches. Without it the card falls back to initials.
+ */
+add_filter( 'cogent_author_slug', function () {
+	return 'james-burke';
+} );
+
+/**
+ * The homepage sections for this title, in home.html render order.
+ *
+ * The parent's plan only allocates articles to slugs on this list, and a
+ * section the plan gave nothing to hides itself, so a missing or wrong list
+ * renders the homepage with an empty middle while looking deliberate. Keep it
+ * exactly in step with the section patterns home.html renders.
+ */
+add_filter( 'cogent_home_sections', function () {
+	return array( 'news', 'funding-fees', 'deals-valuations', 'staffing-pay', 'compliance-ofsted', 'property-premises', 'operations-tech' );
+} );
+
+/**
+ * The structured collections this title publishes.
+ *
+ * FUNDING RATE TRACKER, the flagship (brief section 8). All 151 English local
+ * authorities by the three entitlement rates, grouped by region, so an owner
+ * can find their own council and sort the country. The directory type already
+ * does everything the page needs: a real sortable table, one crawlable page
+ * per council, money columns that sort as numbers, and a checked date per row
+ * with the oldest shown on the index.
+ *
+ * Declaring it costs nothing and renders nothing until entries exist and a
+ * page carries its shortcode. Loading the rows is the open item, and it needs
+ * a decision before it runs: scripts/seed-directory.mjs states a data rule
+ * that every value came out of an article this title published. These rows
+ * would come from the DfE's published rate tables instead, with the gov.uk
+ * source on every row. That is a better source, not a worse one, but it is a
+ * change to a stated rule, so it is JB's call (docs/nursery-daily-launch.md).
+ *
+ * Rates are published exactly as the DfE publishes them, never averaged or
+ * rounded, and a council with no published rate stays blank.
+ */
+add_filter( 'cogent_directories', function () {
+	return array(
+		'funding-rates' => array(
+			'label'      => 'Early years funding rate tracker',
+			'nav'        => 'Funding rates',
+			'blurb'      => 'What every English council pays per funded hour in 2026-27, by age band, from the DfE\'s own tables.',
+			'entity'     => 'local authority',
+			'schema'     => '',
+			'group'      => 'region',
+			'columns'    => array(
+				'region'        => array( 'label' => 'Region', 'type' => 'text' ),
+				'rate_3_4'      => array( 'label' => '3 and 4-year-olds', 'type' => 'money' ),
+				'rate_2'        => array( 'label' => '2-year-olds', 'type' => 'money' ),
+				'rate_under_2'  => array( 'label' => 'Under 2s', 'type' => 'money' ),
+				'year'          => array( 'label' => 'Year', 'type' => 'text', 'secondary' => true ),
+			),
+			'schema_map' => array(),
+		),
+
+		/*
+		 * Events. The sector's shows and awards recur every year and are one of
+		 * the few reasons a reader bookmarks a trade title. Months rather than
+		 * dates, because that is what the sources state.
+		 */
+		'events' => cogent_events_collection(
+			'Early years business events',
+			'The shows, conferences and awards worth an owner\'s day out of the setting.'
+		),
+	);
+} );
