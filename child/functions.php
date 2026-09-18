@@ -94,6 +94,16 @@ add_filter( 'cogent_home_sections', function () {
 } );
 
 /**
+ * GA4 measurement ID for the "Nursery Daily" property (554922517), in the
+ * Cogent Titles account owned by cimeshot@gmail.com, created 18 Sep 2026.
+ * Site Kit is installed but not connected, so this is the only tag on the
+ * page; the parent stands aside automatically if Site Kit ever starts tagging.
+ */
+add_filter( 'cogent_ga4_id', function () {
+	return 'G-DSE0ZK6F3X';
+} );
+
+/**
  * The structured collections this title publishes.
  *
  * FUNDING RATE TRACKER, the flagship (brief section 8). All 151 English local
