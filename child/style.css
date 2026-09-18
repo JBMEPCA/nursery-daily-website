@@ -4,7 +4,7 @@ Theme URI: https://nurserydaily.com
 Template: cogent-base
 Author: Cogent Multimedia
 Description: Nursery Daily, the UK publication on the business of early years: funding rates, fees and occupancy, deals and valuations, property, staffing and compliance cost, for the people who run nurseries, pre-schools and childcare businesses. A child of Cogent Base: this theme carries the palette, the display face, the masthead and the section patterns, and inherits everything else.
-Version: 0.1.0
+Version: 0.2.0
 Requires at least: 6.5
 Tested up to: 6.8
 Requires PHP: 7.4
@@ -104,3 +104,16 @@ figure.wp-block-image {
 	margin-left: auto;
 	margin-right: auto;
 }
+
+/* ---------- Masthead artwork ----------
+
+   Heights for the drawn masthead in parts/header.html and parts/footer.html.
+   Built by cogent-base-theme/scripts/brand and installed by its install.mjs. */
+
+.site-header { --logo-art-height: 54px; }
+.site-footer { --logo-art-height: 68px; }
+@media (max-width: 600px) {
+	.site-header { --logo-art-height: 46px; }
+}
+
+/* ---------- /Masthead artwork ---------- */

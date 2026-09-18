@@ -16,13 +16,13 @@
 				},
 				{
 					"slug": "brand",
-					"color": "#8C5E0A",
-					"name": "Ochre"
+					"color": "#D6336C",
+					"name": "Rose"
 				},
 				{
 					"slug": "brand-bright",
-					"color": "#B8801E",
-					"name": "Ochre Bright"
+					"color": "#F48FB1",
+					"name": "Rose Bright"
 				},
 				{
 					"slug": "surface",
