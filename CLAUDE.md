@@ -51,3 +51,16 @@ it to woff2 would roughly halve it.
 ## Launch tracking
 
 `cogent-incubator/docs/nursery-daily-launch.md` is the live checklist.
+
+## Logo (final, 18 Sep 2026)
+
+JB chose this title's logo on 18 Sep 2026 and it is live on the site, in the
+tab icon, the WordPress site icon and the Yoast publisher logo: N2: Nursery over Daily in Zilla Slab Bold, Daily in Rose (#D6336C); one-line alternate; tab icon a white N on rose.
+The site palette was changed to match the same day, so any colour note above
+that names the launch scaffold's colour is out of date.
+
+The artwork is generated, never hand-edited: the spec is in
+`cogent-base-theme/scripts/brand/specs.mjs`, files are built into its `dist/`
+and copied into `child/assets/brand/` by `install.mjs`. Change the spec,
+rebuild, reinstall, deploy. Do not redraw, recolour or replace the logo
+without JB asking.
