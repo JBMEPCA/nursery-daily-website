@@ -4,7 +4,7 @@ Theme URI: https://nurserydaily.com
 Template: cogent-base
 Author: Cogent Multimedia
 Description: Nursery Daily, the UK publication on the business of early years: funding rates, fees and occupancy, deals and valuations, property, staffing and compliance cost, for the people who run nurseries, pre-schools and childcare businesses. A child of Cogent Base: this theme carries the palette, the display face, the masthead and the section patterns, and inherits everything else.
-Version: 0.2.0
+Version: 0.6.0
 Requires at least: 6.5
 Tested up to: 6.8
 Requires PHP: 7.4
@@ -48,23 +48,26 @@ Text Domain: nursery-daily
 
 /* ---------- Masthead chip ----------
 
-   No override: the parent's default chip, the brand colour (ochre)
-   with white text, is this title's chip. Saffron stays for accents
-   only. */
+   No override: the parent's default chip, the brand colour (pink)
+   with white text, is this title's chip. */
 
 /* ---------- Legibility on the dark masthead and hero ----------
 
-   Ochre is deep enough to read well on paper but goes muddy on the
-   ink background, so the small brand-coloured elements that sit on a
-   DARK surface take saffron instead, lightened a touch toward white.
-   Brand and brand-bright themselves stay untouched because they are
-   also used on light surfaces where the deep tone is correct. */
+   The small brand-coloured elements that sit on a DARK surface take
+   brand-bright, the light pink the drawn masthead itself uses on dark
+   (reversed accent #F48FB1 in scripts/brand/specs.mjs). The deep pink
+   is right on paper but too heavy on the ink background.
+
+   These were saffron until 2 Oct 2026: a leftover from the ochre
+   palette this title launched with, which survived the switch to pink
+   and left "Meet the Manager:" gold in the hero and pink everywhere
+   else (JB's feedback). */
 .logo-mag,
 .hero__kicker,
 .hero .cat-pill a,
 .hero .franchise-eyebrow,
 .hero-feature .wp-block-post-excerpt a {
-	color: color-mix(in srgb, var(--wp--preset--color--amber) 80%, white);
+	color: var(--wp--preset--color--brand-bright);
 }
 
 /* ---------- Serif headings need a little more room ----------
@@ -117,3 +120,168 @@ figure.wp-block-image {
 }
 
 /* ---------- /Masthead artwork ---------- */
+
+/* ---------- Flair ----------
+
+   Chosen by JB on 5 Oct 2026 from the industry concepts board: pastel shapes
+   round the hero, a scalloped edge under it, category tags as toy building
+   blocks, a crayon squiggle under the key phrase of the lead headline,
+   rounder pictures and a small wobble on hover. Not the bunting.
+
+   Playful in the frame only: headlines and body copy stay a business daily's,
+   because the reader runs a setting. Every shape and colour here is CSS or an
+   inline SVG, so there is nothing extra to download. */
+
+/* Building-block tags: one pastel per section, dark text on all of them. */
+.wp-block-post-terms.cat-pill a,
+.hero .wp-block-post-terms.cat-pill a {
+	--block: #F6C445;
+	background: var(--block);
+	color: #1A1712;
+	padding: 0.34em 0.7em 0.4em;
+	border-radius: 5px;
+	box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.18);
+	font-weight: 600;
+}
+.wp-block-post-terms.cat-pill a::before { display: none; }
+.wp-block-post-terms.cat-pill a[href*="/news"] { --block: #F6C445; }
+.wp-block-post-terms.cat-pill a[href*="/funding-fees"] { --block: #F9B98C; }
+.wp-block-post-terms.cat-pill a[href*="/deals-valuations"] { --block: #7EC8E3; }
+.wp-block-post-terms.cat-pill a[href*="/staffing-pay"] { --block: #9ED9B5; }
+.wp-block-post-terms.cat-pill a[href*="/compliance-ofsted"] { --block: #C3B1E1; }
+.wp-block-post-terms.cat-pill a[href*="/operations-tech"] { --block: #F7A8C4; }
+.wp-block-post-terms.cat-pill a[href*="/property-premises"] { --block: #B9DFA0; }
+
+/* Rounder pictures. The figure clips, so core's inline 3px radius on the
+   img underneath does not matter. */
+.post-grid .wp-block-post-featured-image,
+.hero-feature .wp-block-post-featured-image {
+	border-radius: 16px;
+}
+
+/* The squiggle: under the franchise eyebrow ("Meet the Manager:") when the
+   lead has one, otherwise under the phrase the footer script marks. */
+.hero-feature .wp-block-post-title .franchise-eyebrow,
+.hero-feature .wp-block-post-title .flair-key {
+	background: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'24'%20height%3D'8'%20viewBox%3D'0%200%2024%208'%3E%3Cpath%20d%3D'M0%204%20Q6%200%2012%204%20T24%204'%20fill%3D'none'%20stroke%3D'%23EBA81C'%20stroke-width%3D'3'%2F%3E%3C%2Fsvg%3E") repeat-x 0 100% / 24px 8px;
+	padding-bottom: 0.14em;
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+/* Scalloped edge where the hero meets the page: page-colour humps with a
+   line-colour outline, so it still reads now the hero is cream too. */
+.hero::after {
+	content: "";
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: -1px;
+	height: 12px;
+	background: radial-gradient(circle at 12px 12px, var(--wp--preset--color--surface) 10.5px, var(--wp--preset--color--line) 11px 12px, transparent 12.5px) repeat-x 0 0 / 24px 12px;
+	pointer-events: none;
+}
+
+/* Pastel shapes: in the side margins and the gap between the columns, never
+   behind a line of text. Wide screens only; on a laptop the margins they sit
+   in do not exist. */
+@media (min-width: 1100px) {
+	.hero {
+		background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'46'%20height%3D'54'%20viewBox%3D'0%20-8%2046%2054'%3E%3Cg%3E%3CanimateTransform%20attributeName%3D%22transform%22%20type%3D%22translate%22%20values%3D%220%200%3B0%20-6%3B0%200%22%20dur%3D%225s%22%20begin%3D%220s%22%20repeatCount%3D%22indefinite%22%2F%3E%3Cpolygon%20points%3D'23%2C0%2029%2C16%2046%2C17%2032%2C27%2037%2C44%2023%2C34%209%2C44%2014%2C27%200%2C17%2017%2C16'%20fill%3D'%237EC8E3'%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"), url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'28'%20height%3D'34'%20viewBox%3D'0%20-6%2028%2034'%3E%3Cg%3E%3CanimateTransform%20attributeName%3D%22transform%22%20type%3D%22translate%22%20values%3D%220%200%3B0%20-5%3B0%200%22%20dur%3D%224.2s%22%20begin%3D%22-1.3s%22%20repeatCount%3D%22indefinite%22%2F%3E%3Cpolygon%20points%3D'14%2C0%2028%2C26%200%2C26'%20fill%3D'%23C3B1E1'%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"), url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'30'%20height%3D'38'%20viewBox%3D'0%20-8%2030%2038'%3E%3Cg%3E%3CanimateTransform%20attributeName%3D%22transform%22%20type%3D%22translate%22%20values%3D%220%200%3B0%20-6%3B0%200%22%20dur%3D%224.6s%22%20begin%3D%22-2.1s%22%20repeatCount%3D%22indefinite%22%2F%3E%3Ccircle%20cx%3D'15'%20cy%3D'15'%20r%3D'15'%20fill%3D'%23F6C445'%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"), url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'34'%20height%3D'42'%20viewBox%3D'0%20-8%2034%2042'%3E%3Cg%3E%3CanimateTransform%20attributeName%3D%22transform%22%20type%3D%22translate%22%20values%3D%220%200%3B0%20-5%3B0%200%22%20dur%3D%225.4s%22%20begin%3D%22-0.7s%22%20repeatCount%3D%22indefinite%22%2F%3E%3Crect%20x%3D'3'%20y%3D'3'%20width%3D'28'%20height%3D'28'%20rx%3D'6'%20fill%3D'%239ED9B5'%20transform%3D'rotate(12%2017%2017)'%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"), url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'18'%20height%3D'24'%20viewBox%3D'0%20-6%2018%2024'%3E%3Cg%3E%3CanimateTransform%20attributeName%3D%22transform%22%20type%3D%22translate%22%20values%3D%220%200%3B0%20-4%3B0%200%22%20dur%3D%223.8s%22%20begin%3D%22-1.8s%22%20repeatCount%3D%22indefinite%22%2F%3E%3Ccircle%20cx%3D'9'%20cy%3D'9'%20r%3D'8'%20fill%3D'%23F7A8C4'%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+		background-repeat: no-repeat;
+		background-position:
+			calc(50% - 675px) 24%,
+			calc(50% - 640px) 74%,
+			calc(50% + 14px) 42%,
+			calc(50% + 628px) 12%,
+			calc(50% + 650px) 82%;
+	}
+}
+
+@media (hover: hover) and (pointer: fine) {
+	.post-grid .wp-block-post:hover {
+		animation: flair-wobble 0.5s ease-in-out;
+	}
+}
+@keyframes flair-wobble {
+	25% { transform: rotate(-1deg); }
+	75% { transform: rotate(1deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.post-grid .wp-block-post:hover { animation: none; }
+}
+@media (prefers-reduced-motion: reduce) and (min-width: 1100px) {
+	.hero { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'46'%20height%3D'54'%20viewBox%3D'0%20-8%2046%2054'%3E%3Cg%3E%3Cpolygon%20points%3D'23%2C0%2029%2C16%2046%2C17%2032%2C27%2037%2C44%2023%2C34%209%2C44%2014%2C27%200%2C17%2017%2C16'%20fill%3D'%237EC8E3'%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"), url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'28'%20height%3D'34'%20viewBox%3D'0%20-6%2028%2034'%3E%3Cg%3E%3Cpolygon%20points%3D'14%2C0%2028%2C26%200%2C26'%20fill%3D'%23C3B1E1'%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"), url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'30'%20height%3D'38'%20viewBox%3D'0%20-8%2030%2038'%3E%3Cg%3E%3Ccircle%20cx%3D'15'%20cy%3D'15'%20r%3D'15'%20fill%3D'%23F6C445'%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"), url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'34'%20height%3D'42'%20viewBox%3D'0%20-8%2034%2042'%3E%3Cg%3E%3Crect%20x%3D'3'%20y%3D'3'%20width%3D'28'%20height%3D'28'%20rx%3D'6'%20fill%3D'%239ED9B5'%20transform%3D'rotate(12%2017%2017)'%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"), url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'18'%20height%3D'24'%20viewBox%3D'0%20-6%2018%2024'%3E%3Cg%3E%3Ccircle%20cx%3D'9'%20cy%3D'9'%20r%3D'8'%20fill%3D'%23F7A8C4'%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"); }
+}
+
+/* A cream lead story band instead of ink (JB, 5 Oct 2026). The parent paints
+   the hero for a dark band: white text, a blue glow, the picture fading into
+   ink on its left edge, light accents. Each of those is set back for a light
+   band here. */
+.hero.has-contrast-background-color {
+	background-color: #FFF9EF !important;
+}
+.hero.has-base-color { color: var(--wp--preset--color--contrast) !important; }
+.hero::before { display: none; }
+.hero .hero__kicker,
+.hero .franchise-eyebrow,
+.hero-feature .wp-block-post-excerpt a,
+.hero-feature .wp-block-post-title a:hover,
+.hero-sub .wp-block-post-title a:hover {
+	color: var(--wp--preset--color--brand);
+}
+.hero-feature .wp-block-post-excerpt { color: var(--wp--preset--color--muted); }
+.hero-sub li { border-left-color: var(--wp--preset--color--line); }
+.hero-feature .wp-block-post-featured-image {
+	box-shadow: 0 18px 40px -24px rgba(26, 23, 18, 0.45);
+}
+.hero-feature .wp-block-post-featured-image::after { background: none; }
+
+/* A white masthead bar (JB, 5 Oct 2026), so it carries the standard wordmark
+   rather than the reversed one (parts/header.html). The parent styles the
+   header's rule and search button for a dark bar: a white-alpha border and a
+   white icon, both invisible on white. The mobile menu overlay stays dark and
+   keeps the reversed wordmark. */
+.site-header {
+	border-bottom: 1px solid var(--wp--preset--color--line);
+}
+.site-header .site-nav a:hover {
+	color: var(--wp--preset--color--brand);
+}
+.header-search .wp-block-search__button {
+	border-color: var(--wp--preset--color--line);
+	color: var(--wp--preset--color--contrast);
+}
+.header-search .wp-block-search__button:hover {
+	border-color: var(--wp--preset--color--brand);
+	color: var(--wp--preset--color--brand);
+}
+.header-search .wp-block-search__input {
+	background: var(--wp--preset--color--base);
+	border-color: var(--wp--preset--color--line);
+	color: var(--wp--preset--color--contrast);
+}
+
+/* The Latest News ticker in the brand pink with white type (JB, 5 Oct 2026),
+   between the white masthead and the white signup bar. The parent colours its
+   label, dots and links for an ink bar; on pink they all go white. */
+.ticker.has-contrast-background-color {
+	background-color: var(--wp--preset--color--brand) !important;
+	border-top: 0;
+}
+.ticker__label {
+	color: #FFFFFF;
+	font-weight: 600;
+	border-right-color: rgba(255, 255, 255, 0.4);
+}
+.ticker__pulse { background: #FFFFFF; }
+.ticker .ticker__item { --cat-color: #FFFFFF; }
+.ticker__item a { color: rgba(255, 255, 255, 0.92); }
+.ticker__item a:hover,
+.ticker__item a:focus-visible {
+	color: #FFFFFF;
+	text-decoration: underline;
+}
+
+/* ---------- /Flair ---------- */

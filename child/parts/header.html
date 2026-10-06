@@ -1,11 +1,11 @@
-<!-- wp:group {"tagName":"header","className":"site-header","backgroundColor":"contrast","textColor":"base","style":{"spacing":{"padding":{"top":"var:preset|spacing|30","bottom":"var:preset|spacing|30","left":"var:preset|spacing|40","right":"var:preset|spacing|40"}}},"layout":{"type":"constrained","wideSize":"1200px"}} -->
-<header class="wp-block-group site-header has-base-color has-contrast-background-color has-text-color has-background" style="padding-top:var(--wp--preset--spacing--30);padding-right:var(--wp--preset--spacing--40);padding-bottom:var(--wp--preset--spacing--30);padding-left:var(--wp--preset--spacing--40)">
+<!-- wp:group {"tagName":"header","className":"site-header","backgroundColor":"base","textColor":"contrast","style":{"spacing":{"padding":{"top":"var:preset|spacing|30","bottom":"var:preset|spacing|30","left":"var:preset|spacing|40","right":"var:preset|spacing|40"}}},"layout":{"type":"constrained","wideSize":"1200px"}} -->
+<header class="wp-block-group site-header has-contrast-color has-base-background-color has-text-color has-background" style="padding-top:var(--wp--preset--spacing--30);padding-right:var(--wp--preset--spacing--40);padding-bottom:var(--wp--preset--spacing--30);padding-left:var(--wp--preset--spacing--40)">
 	<!-- wp:group {"align":"wide","className":"site-header__bar","layout":{"type":"flex","flexWrap":"wrap","justifyContent":"space-between","verticalAlignment":"center"}} -->
 	<div class="wp-block-group alignwide site-header__bar">
 		<!-- wp:group {"className":"site-brand","layout":{"type":"flex","flexWrap":"nowrap","verticalAlignment":"center"}} -->
 		<div class="wp-block-group site-brand">
 			<!-- wp:html -->
-			<!-- masthead-art --><a class="logo-lockup logo-lockup--art" href="/" aria-label="Nursery Daily home"><img src="/wp-content/themes/nursery-daily/assets/brand/wordmark-reversed.svg" alt="" decoding="async"></a><!-- /masthead-art -->
+			<!-- masthead-art --><a class="logo-lockup logo-lockup--art" href="/" aria-label="Nursery Daily home"><img src="/wp-content/themes/nursery-daily/assets/brand/wordmark.svg" alt="" decoding="async"></a><!-- /masthead-art -->
 			<!-- /wp:html -->
 		</div>
 		<!-- /wp:group -->
@@ -13,18 +13,27 @@
 		<!-- wp:group {"className":"site-header__right","layout":{"type":"flex","flexWrap":"nowrap","verticalAlignment":"center"}} -->
 		<div class="wp-block-group site-header__right">
 			<!-- wp:navigation {"className":"site-nav","overlayMenu":"mobile","overlayBackgroundColor":"contrast","overlayTextColor":"base","layout":{"type":"flex","justifyContent":"right"}} -->
-				<!-- wp:navigation-link {"label":"News","url":"/category/news/","kind":"custom","isTopLevelLink":true} /-->
-				<!-- wp:navigation-link {"label":"Funding &amp; Fees","url":"/category/funding-fees/","kind":"custom","isTopLevelLink":true} /-->
-				<!-- wp:navigation-link {"label":"Deals &amp; Valuations","url":"/category/deals-valuations/","kind":"custom","isTopLevelLink":true} /-->
-				<!-- wp:navigation-link {"label":"Staffing &amp; Pay","url":"/category/staffing-pay/","kind":"custom","isTopLevelLink":true} /-->
-
-				<!-- wp:navigation-submenu {"label":"More","url":"#","kind":"custom","isTopLevelItem":true} -->
-					<!-- wp:navigation-link {"label":"Compliance &amp; Ofsted","url":"/category/compliance-ofsted/","kind":"custom"} /-->
-					<!-- wp:navigation-link {"label":"Property &amp; Premises","url":"/category/property-premises/","kind":"custom"} /-->
-					<!-- wp:navigation-link {"label":"Operations &amp; Tech","url":"/category/operations-tech/","kind":"custom"} /-->
+				<!-- wp:navigation-submenu {"label":"News","url":"/category/news/","kind":"custom","isTopLevelItem":true} -->
+					<!-- wp:navigation-link {"label":"All news","url":"/category/news/","kind":"custom"} /-->
+					<!-- wp:navigation-link {"label":"Compliance &amp; Ofsted","url":"/category/news/compliance-ofsted/","kind":"custom"} /-->
+					<!-- wp:navigation-link {"label":"Funding &amp; Fees","url":"/category/news/funding-fees/","kind":"custom"} /-->
+					<!-- wp:navigation-link {"label":"Operations &amp; Tech","url":"/category/news/operations-tech/","kind":"custom"} /-->
+					<!-- wp:navigation-link {"label":"Staffing &amp; Pay","url":"/category/news/staffing-pay/","kind":"custom"} /-->
+					<!-- wp:navigation-link {"label":"Deals &amp; Valuations","url":"/category/news/deals-valuations/","kind":"custom"} /-->
+					<!-- wp:navigation-link {"label":"Property &amp; Premises","url":"/category/news/property-premises/","kind":"custom"} /-->
 				<!-- /wp:navigation-submenu -->
 
-				<!-- wp:navigation-link {"label":"Submit","url":"/submit-news/","kind":"custom","isTopLevelLink":true} /-->
+				<!-- wp:navigation-submenu {"label":"About","url":"/about/","kind":"custom","isTopLevelItem":true} -->
+					<!-- wp:navigation-link {"label":"About us","url":"/about/","kind":"custom"} /-->
+					<!-- wp:navigation-link {"label":"Contact","url":"/contact/","kind":"custom"} /-->
+					<!-- wp:navigation-link {"label":"Submit news","url":"/submit-news/","kind":"custom"} /-->
+					<!-- wp:navigation-link {"label":"Editorial standards","url":"/editorial-standards/","kind":"custom"} /-->
+					<!-- wp:navigation-link {"label":"Privacy policy","url":"/privacy-policy/","kind":"custom"} /-->
+				<!-- /wp:navigation-submenu -->
+
+				<!-- wp:navigation-link {"label":"Subscribe","url":"/newsletter/","kind":"custom","isTopLevelLink":true} /-->
+
+				<!-- wp:navigation-link {"label":"Advertise","url":"/advertise/","kind":"custom","isTopLevelLink":true} /-->
 			<!-- /wp:navigation -->
 			<!-- wp:search {"showLabel":false,"placeholder":"Search articles","buttonPosition":"button-only","buttonUseIcon":true,"className":"header-search"} /-->
 		</div>

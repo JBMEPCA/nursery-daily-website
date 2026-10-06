@@ -33,6 +33,13 @@ add_filter( 'cogent_brand', function ( $brand ) {
 
 	$brand['newsletter_promise'] = 'Funding rates, deals and the numbers behind running a nursery, for the people who sign the lease and the payroll.';
 	$brand['newsletter_band']    = 'The best of Nursery Daily in your inbox: funding rates, fees and occupancy, deals and valuations, and what the latest rules cost your setting. Free, weekly, no fluff.';
+
+	// The homepage signup bar, between the ticker and the hero. Two short
+	// strings rather than newsletter_band above: that one is a paragraph and
+	// this bar is one line. The frequency stands in for a subscriber count,
+	// so it has to match when this title actually sends.
+	$brand['signup_band_title']   = 'Nursery news, straight to your inbox';
+	$brand['signup_band_promise'] = 'Funding rates, fees and occupancy, deals and valuations. Free, every Thursday.';
 	$brand['article_signup']     = 'One email a week: the business intelligence UK nursery owners and managers actually use.';
 
 	$brand['contact_email'] = 'jb@nurserydaily.com';
@@ -185,4 +192,77 @@ add_filter(
 		$file = get_stylesheet_directory() . '/assets/brand/favicon.svg';
 		return is_readable( $file ) ? (string) file_get_contents( $file ) : $fallback;
 	}
+);
+
+/* newsletter-popup */
+/**
+ * The newsletter popup, switched on 23 September 2026.
+ *
+ * cogent-base ships it disabled so that deploying the parent for an unrelated
+ * reason can never turn a fleet-wide interstitial on by surprise. Enabling it
+ * is therefore a per-title decision, and this is where that decision lives.
+ *
+ * Thresholds are whatever cogent_popup_config() currently defaults to; they are
+ * not restated here, because a comment that quotes the parent's numbers goes
+ * stale the first time they are tuned and this one already did. Override a key
+ * in this filter if THIS title wants something different from the fleet.
+ */
+add_filter(
+	'cogent_popup',
+	function ( $config ) {
+		$config['enabled'] = true;
+
+		return $config;
+	},
+	20
+);
+
+/* flair-script */
+/**
+ * The few lines of script behind this title's flair (see Flair in style.css),
+ * chosen by JB on 5 Oct 2026. Homepage only: the lead story band it works on
+ * exists nowhere else. Inline because it is a dozen lines and runs once.
+ */
+add_action(
+	'wp_footer',
+	function () {
+		if ( ! is_front_page() && ! is_home() ) {
+			return;
+		}
+		?>
+<script>(function () {
+	var a = document.querySelector('.hero-feature .wp-block-post-title a');
+	if (!a || a.querySelector('.franchise-eyebrow')) return;
+	var node = null;
+	for (var i = a.childNodes.length - 1; i >= 0; i--) {
+		if (a.childNodes[i].nodeType === 3 && a.childNodes[i].nodeValue.trim()) { node = a.childNodes[i]; break; }
+	}
+	if (!node) return;
+	var t = node.nodeValue, start = -1, end = -1;
+	var re = /[£$€]\d[\d,.]*(?:bn|m|k)?\b|\d[\d,.]*(?:%| per cent| million| billion)/gi, fig;
+	while ((fig = re.exec(t))) {
+		if (!/^(19|20)\d\d$/.test(fig[0])) { start = fig.index; end = start + fig[0].length; break; }
+	}
+	if (start < 0) {
+		var c = t.indexOf(':');
+		var after = c >= 0 ? t.slice(c + 1).trim() : '';
+		if (after && after.split(/\s+/).length <= 6) { start = t.indexOf(after, c); end = start + after.length; }
+	}
+	if (start < 0) {
+		var m = t.match(/(\S+\s+){0,2}\S+\s*$/);
+		if (!m) return;
+		start = m.index; end = t.trimEnd().length;
+	}
+	var span = document.createElement('span');
+	span.className = 'flair-key';
+	span.textContent = t.slice(start, end);
+	var rest = document.createTextNode(t.slice(end));
+	node.nodeValue = t.slice(0, start);
+	node.parentNode.insertBefore(span, node.nextSibling);
+	span.parentNode.insertBefore(rest, span.nextSibling);
+})();
+</script>
+		<?php
+	},
+	30
 );
