@@ -54,11 +54,11 @@ add_filter( 'cogent_brand', function ( $brand ) {
 	$brand['mailchimp_audience'] = 'Nursery Daily';
 
 	/*
-	 * linkedin_url is deliberately NOT set. No company page exists yet, and the
-	 * rule is never to guess a LinkedIn URL: a plausible handle has belonged to
-	 * somebody else before. The sidebar card renders nothing until the real
-	 * URL is pasted here.
+	 * LinkedIn company page. Confirmed 23 Oct 2026 through LinkedIn's own
+	 * organizations?q=vanityName lookup: organisation 146625204, whose listed website
+	 * is this site. Never guess a handle; check it the same way.
 	 */
+	$brand['linkedin_url'] = 'https://www.linkedin.com/company/nursery-daily';
 
 	$brand['sponsor_promise'] = 'Category sponsorships, newsletter slots and display packages. Talk to us about reaching the people who own and run UK nurseries, and the suppliers, lenders and advisers who serve them.';
 
