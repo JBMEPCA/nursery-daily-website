@@ -1,0 +1,476 @@
+/* Inspection Watch. See inc/inspection-watch.php. Colours are this title's
+   presets, so the page stays in step with the palette in theme.json. */
+
+.iw {
+	--iw-ink: var(--wp--preset--color--contrast);
+	--iw-rose: var(--wp--preset--color--brand);
+	--iw-rose2: var(--wp--preset--color--brand-bright);
+	--iw-paper: var(--wp--preset--color--surface);
+	--iw-line: var(--wp--preset--color--line);
+	--iw-muted: var(--wp--preset--color--muted);
+	--iw-link: color-mix(in srgb, var(--iw-rose) 78%, var(--iw-ink));
+	display: block;
+	background: var(--iw-paper);
+	color: var(--iw-ink);
+}
+
+.iw *,
+.iw *::before {
+	box-sizing: border-box;
+	min-width: 0;
+}
+
+.iw h1,
+.iw h2 {
+	margin: 0;
+	font-family: var(--wp--preset--font-family--heading);
+	font-weight: 700;
+	line-height: 1.1;
+}
+
+.iw a {
+	color: var(--iw-link);
+	text-underline-offset: 3px;
+}
+
+.iw a:focus-visible,
+.iw button:focus-visible,
+.iw input:focus-visible {
+	outline: 3px solid var(--iw-rose);
+	outline-offset: 2px;
+}
+
+.iw-in {
+	width: 100%;
+	max-width: 1080px;
+	margin-inline: auto;
+	padding-inline: var(--wp--preset--spacing--40, 20px);
+}
+
+/* ---------- Hero ---------- */
+
+.iw-hero {
+	padding-block: clamp(2.5rem, 2rem + 3vw, 4rem);
+	background:
+		radial-gradient(50rem 30rem at 80% 30%, color-mix(in srgb, var(--iw-rose) 38%, transparent), transparent 70%),
+		color-mix(in srgb, var(--iw-rose) 12%, #100a0c);
+	color: #fff;
+}
+
+.iw-kick {
+	margin: 0 0 0.9rem;
+	font-weight: 700;
+	color: var(--iw-rose2);
+}
+
+.iw-hero h1 {
+	max-width: 15em;
+	font-size: clamp(2.1rem, 1.4rem + 3vw, 3.6rem);
+	color: #fff;
+}
+
+.iw-hero h1 b {
+	color: var(--iw-rose2);
+}
+
+.iw-lede {
+	max-width: 40em;
+	margin: 1.1rem 0 0;
+	font-size: 1.125rem;
+	color: rgba(255, 255, 255, 0.85);
+}
+
+.iw-stats {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+	gap: 0.9rem;
+	margin-top: 2rem;
+}
+
+.iw-stats > div {
+	padding-top: 0.6rem;
+	border-top: 2px solid var(--iw-rose2);
+}
+
+.iw-stats b {
+	display: block;
+	font: 700 clamp(2rem, 1.6rem + 1.6vw, 2.9rem) / 1 var(--wp--preset--font-family--heading);
+}
+
+.iw-stats span {
+	font-size: 0.9375rem;
+	color: rgba(255, 255, 255, 0.8);
+}
+
+.iw-go {
+	display: inline-block;
+	margin-top: 2rem;
+	padding: 1rem 1.6rem;
+	border-radius: 12px;
+	background: var(--iw-rose2);
+	color: var(--iw-ink) !important;
+	font-weight: 700;
+	text-decoration: none;
+}
+
+.iw-go:hover {
+	background: #fff;
+}
+
+.iw-old {
+	margin: 1.5rem 0 0;
+	padding: 0.9rem 1.1rem;
+	border-left: 4px solid var(--iw-rose);
+	background: #fff;
+}
+
+/* ---------- Sections ---------- */
+
+.iw-part {
+	padding-block: 2.8rem;
+	border-bottom: 1px solid var(--iw-line);
+}
+
+.iw-part h2,
+.iw-how h2 {
+	max-width: 22em;
+	font-size: clamp(1.6rem, 1.3rem + 1.2vw, 2.2rem);
+}
+
+.iw-sub {
+	max-width: 44em;
+	margin: 0.6rem 0 1.5rem;
+	color: var(--iw-muted);
+}
+
+.iw-row {
+	display: grid;
+	grid-template-columns: minmax(0, 15em) minmax(0, 1fr);
+	gap: 0.4rem 1rem;
+	align-items: center;
+	margin: 0.6rem 0;
+}
+
+.iw-row p {
+	margin: 0;
+	font-size: 0.9375rem;
+}
+
+.iw-bar {
+	display: flex;
+	height: 30px;
+	overflow: hidden;
+	border-radius: 4px;
+	background: var(--iw-line);
+}
+
+.iw-bar i {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font: 600 0.8125rem/1 var(--wp--preset--font-family--body);
+	font-style: normal;
+	color: #fff;
+}
+
+.iw-ex { background: var(--wp--preset--color--violet); }
+.iw-st { background: var(--wp--preset--color--green); }
+.iw-ok { background: #8fa98f; }
+.iw-na { background: var(--wp--preset--color--amber); }
+.iw-ui { background: var(--wp--preset--color--red); }
+
+.iw-bar .iw-ok,
+.iw-bar .iw-na {
+	color: var(--iw-ink);
+}
+
+.iw-key {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.4rem 1.1rem;
+	margin: 1rem 0 0;
+	padding: 0;
+	list-style: none;
+	font-size: 0.875rem;
+}
+
+.iw-key i {
+	display: inline-block;
+	width: 12px;
+	height: 12px;
+	margin-right: 6px;
+	border-radius: 2px;
+	vertical-align: -1px;
+}
+
+.iw-find {
+	max-width: 44em;
+	margin: 1.4rem 0 0;
+	font-size: 1.0625rem;
+}
+
+.iw-list {
+	display: grid;
+	gap: 1.4rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.iw-h {
+	display: flex;
+	justify-content: space-between;
+	align-items: baseline;
+	gap: 0.75rem;
+}
+
+.iw-h b {
+	font-size: 1.125rem;
+}
+
+.iw-h span {
+	white-space: nowrap;
+	color: var(--iw-muted);
+	font-variant-numeric: tabular-nums;
+}
+
+.iw-bar1 {
+	height: 10px;
+	margin: 0.5rem 0;
+	border-radius: 5px;
+	background: var(--iw-line);
+}
+
+.iw-bar1 i {
+	display: block;
+	height: 100%;
+	border-radius: 5px;
+	background: var(--iw-rose);
+}
+
+.iw-bar1.is-good i {
+	background: var(--wp--preset--color--green);
+}
+
+.iw-list p {
+	margin: 0.25rem 0 0;
+	color: var(--iw-muted);
+}
+
+.iw-qs q {
+	display: block;
+	margin-top: 0.5rem;
+	padding-left: 0.75rem;
+	border-left: 3px solid var(--iw-line);
+	font-size: 0.9375rem;
+	font-style: italic;
+	color: var(--iw-ink);
+}
+
+.iw-check li {
+	display: flex;
+	gap: 0.9rem;
+}
+
+.iw-box {
+	flex: none;
+	width: 22px;
+	height: 22px;
+	margin-top: 3px;
+	border: 2px solid var(--iw-ink);
+	border-radius: 4px;
+}
+
+.iw-check p {
+	margin: 0;
+	color: var(--iw-ink);
+}
+
+.iw-check small {
+	display: block;
+	margin-top: 0.25rem;
+	font-size: 0.875rem;
+	color: var(--iw-muted);
+}
+
+.iw-tags {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+}
+
+.iw-tags em {
+	padding: 2px 8px;
+	border-radius: 20px;
+	background: var(--wp--preset--color--violet);
+	color: #fff;
+	font-size: 0.8125rem;
+	font-style: normal;
+}
+
+.iw-cols {
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+	gap: 1.4rem 3rem;
+}
+
+.iw-more {
+	margin: 1.2rem 0 0;
+	font-weight: 700;
+}
+
+/* ---------- The lock ---------- */
+
+.iw-lock {
+	display: grid;
+	justify-items: center;
+	padding-block: 2.5rem 3rem;
+	scroll-margin-top: 6rem;
+}
+
+.iw-lock > * {
+	grid-area: 1 / 1;
+}
+
+.iw-lock__behind {
+	justify-self: stretch;
+	max-height: 34rem;
+	overflow: hidden;
+	cursor: pointer;
+	user-select: none;
+	-webkit-mask-image: linear-gradient(#000 40%, transparent 96%);
+	mask-image: linear-gradient(#000 40%, transparent 96%);
+}
+
+.iw-lock__behind li {
+	filter: blur(5px);
+}
+
+/* In front: the blurred rows behind make their own layer and would take the clicks. */
+.iw-lock__card {
+	position: relative;
+	z-index: 1;
+	width: min(100%, 38rem);
+	margin-top: 5rem;
+	padding: clamp(1.6rem, 1.2rem + 2vw, 2.6rem);
+	border-radius: 20px;
+	background: var(--iw-ink);
+	color: #fff;
+	text-align: center;
+	box-shadow: 0 30px 70px -12px color-mix(in srgb, var(--iw-ink) 55%, transparent);
+}
+
+.iw-lock__icon {
+	display: block;
+	margin: 0 auto 0.9rem;
+	color: var(--iw-rose2);
+}
+
+.iw-lock__card h2 {
+	font-size: clamp(1.6rem, 1.3rem + 1.2vw, 2.1rem);
+	color: #fff;
+}
+
+.iw-lock__lead {
+	margin: 0.7rem 0 1.3rem;
+	color: rgba(255, 255, 255, 0.85);
+}
+
+.iw-form__row {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.6rem;
+}
+
+.iw-form input[type="email"] {
+	flex: 1 1 15rem;
+	min-height: 48px;
+	padding: 0 1rem;
+	border: 0;
+	border-radius: 10px;
+	font-size: 16px;
+	color: var(--iw-ink);
+}
+
+.iw-form button {
+	flex: 1 1 auto;
+	min-height: 48px;
+	padding: 0 1.4rem;
+	border: 0;
+	border-radius: 10px;
+	background: var(--iw-rose2);
+	color: var(--iw-ink);
+	font-size: 1rem;
+	font-weight: 700;
+	cursor: pointer;
+}
+
+.iw-form button:hover {
+	background: #fff;
+}
+
+.iw-form__msg:empty {
+	display: none;
+}
+
+.iw-form__msg {
+	margin: 0.9rem 0 0;
+	font-weight: 700;
+}
+
+.iw-form.is-error .iw-form__msg {
+	color: var(--iw-rose2);
+}
+
+.iw-form__note {
+	margin: 0.9rem 0 0;
+	font-size: 0.875rem;
+	color: rgba(255, 255, 255, 0.7);
+}
+
+.iw-form__note a {
+	color: var(--iw-rose2);
+}
+
+.iw-lock.is-sent .iw-form__row {
+	display: none;
+}
+
+/* A remembered browser is swapped to the full edition; hide the lock meanwhile. */
+.iw-returning .iw-lock,
+.iw-returning .iw-go,
+.iw-returning .iw-more {
+	visibility: hidden;
+}
+
+/* ---------- Method ---------- */
+
+.iw-how {
+	padding-block: 2.8rem 3.5rem;
+	background: var(--iw-ink);
+	color: #fff;
+}
+
+.iw-how h2 {
+	color: #fff;
+}
+
+.iw-how ul {
+	max-width: 48em;
+	margin: 1.2rem 0 0;
+	padding-left: 1.2rem;
+}
+
+.iw-how li {
+	margin: 0.5rem 0;
+	color: rgba(255, 255, 255, 0.82);
+}
+
+.iw-how a {
+	color: var(--iw-rose2);
+}
+
+@media (max-width: 640px) {
+	.iw-row {
+		grid-template-columns: 1fr;
+	}
+}

@@ -266,3 +266,10 @@ add_action(
 	},
 	30
 );
+
+/*
+ * Inspection Watch, the monthly Ofsted report-card digest at /inspection-watch/
+ * (JB, 18 Dec 2026). This title's own lead magnet, so it lives here rather
+ * than in the parent.
+ */
+require_once __DIR__ . '/inc/inspection-watch.php';
